@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CSS Grid Sizing</title>
+  <link rel="icon" href="./assets/images/amit-logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #f4f4f4;
+      --white:   #ffffff;
+      --red:     #d72323;
+      --red-lt:  #fde8e8;
+      --black:   #111111;
+      --gray:    #e0e0e0;
+      --muted:   #777777;
+      --prop:    #d72323;
+      --val:     #1a1a8c;
+      --comment: #888888;
+      --nav-h:   72px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--black);
+      font-family: 'Google Sans Flex', sans-serif;
+      padding-top: calc(var(--nav-h) + 2rem);
+      padding-bottom: 5rem;
+    }
+
+    /* ════════════════════════════
+       STICKY NAV / LOGO BAR
+    ════════════════════════════ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: var(--white);
+      border-bottom: 3px solid var(--black);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      padding: 0 2.5rem;
+      gap: 1.5rem;
+    }
+
+  .logo-slot {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .nav-slogan {
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    white-space: nowrap;
+    /* no absolute needed — sits naturally on the left */
+  }
+
+  .nav-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--black);
+    margin-left: auto;   /* pushes title to the far right */
+  }
+
+    .nav-title span { color: var(--red); }
+
+    .nav-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    /* ════════════════════════════
+       PANELS WRAPPER
+    ════════════════════════════ */
+    .wrap {
+      width: 96%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ════════════════════════════
+       PANEL
+    ════════════════════════════ */
+    .panel {
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 3rem;
+    }
+
+    .panel-title {
+      background: var(--black);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .panel-title .num {
+      background: var(--red);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.2rem 0.8rem;
+      border-radius: 4px;
+    }
+
+    .panel-title h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* two-column body: code | preview */
+    .panel-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 320px;
+    }
+
+    .code-side {
+      border-right: 2px solid var(--gray);
+      padding: 1.75rem 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-side {
+      padding: 1.75rem 2rem;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .side-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    /* ── CODE BLOCK ── */
+    .code-wrap {
+      border: 1.5px solid var(--gray);
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      line-height: 1.9;
+      white-space: pre;
+      overflow-x: auto;
+      background: var(--white);
+      flex: 1;
+    }
+
+    /* smaller variant for the HTML snippet */
+    .code-wrap.sm {
+      font-size: 0.82rem;
+      line-height: 1.75;
+      flex: none;
+      margin-bottom: 1rem;
+    }
+
+    .p  { color: var(--prop); font-weight: 700; }
+    .v  { color: var(--val); }
+    .cm { color: var(--comment); font-style: italic; }
+    .s  { color: #1a7a1a; }
+
+    /* ── NOTE ── */
+    .note {
+      margin-top: 1rem;
+      background: var(--red-lt);
+      border-left: 4px solid var(--red);
+      border-radius: 5px;
+      padding: 0.75rem 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #444;
+      flex: none;
+    }
+
+    .note strong { color: var(--red); }
+
+    /* ── GRID CELLS ── */
+    .cell {
+      background: var(--white);
+      border: 1.5px solid var(--gray);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0.8rem 0.4rem;
+      min-height: 80px;
+      text-align: center;
+    }
+
+    .cell .sl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    .cell .nl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .cell.red  { border-color: var(--red);   background: var(--red-lt); }
+    .cell.dark { border-color: var(--black);  background: #ebebeb; }
+
+    /* named area cells */
+    .a-header  { grid-area: header;  background: var(--red-lt); border: 2px solid var(--red); }
+    .a-sidebar { grid-area: sidebar; background: #ebebeb;        border: 2px solid var(--black); }
+    .a-main    { grid-area: main;    background: var(--white);   border: 2px solid var(--gray); }
+    .a-footer  { grid-area: footer;  background: #ebebeb;        border: 2px solid var(--black); }
+
+    .a-header .sl { color: var(--red); }
+    .a-sidebar .sl, .a-footer .sl { color: var(--black); }
+
+    .span2 { grid-column: span 2; }
+    .span4 { grid-column: span 4; }
+
+    /* demo grid wrapper — prevent overflow */
+    .demo {
+      width: 100%;
+      overflow-x: auto;
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ STICKY NAVBAR ══ -->
+<nav class="navbar">
+  <div class="nav-slogan">Learn <span style="color: #c40808;">With Us</span> Today</div>
+  <div class="logo-slot">
+    <img src="./assets/images/amit-logo.png" alt="AMIT Logo" style="width:100%; height:100%; object-fit:contain;" />
+  </div>
+  <div class="nav-title">CSS Grid <span>Sizing</span></div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ══ 01 — px ══ -->
+  <div class="panel">
+    <div class="panel-title"><span class="num">01</span><h2>Fixed Columns — px</h2></div>
+    <div class="panel-body">
+      <div class="code-side">
+        <div class="side-label">CSS</div>
+        <div class="code-wrap"><span class="s">.container</span> {
+  <span class="p">display</span>: <span class="v">grid</span>;
+  <span class="p">grid-template-columns</span>: <span class="v">200px 400px 200px</span>;
+  <span class="p">gap</span>: <span class="v">12px</span>;
+}</div>
+        <div class="note"><strong>px</strong> = exact size. Never grows or shrinks with the screen.</div>
+      </div>
+      <div class="preview-side">
+        <div class="side-label">HTML → Result</div>
+        <div class="code-wrap sm">&lt;div class="container"&gt;
+  &lt;div&gt;Col 1&lt;/div&gt;
+  &lt;div&gt;Col 2&lt;/div&gt;
+  &lt;div&gt;Col 3&lt;/div&gt;
+&lt;/div&gt;</div>
+        <div class="demo">
+          <div style="display:grid;grid-template-columns:200px 400px 200px;gap:10px;min-width:700px;">
+            <div class="cell red"><span class="sl">200px</span><span class="nl">Col 1</span></div>
+            <div class="cell"><span class="sl">400px</span><span class="nl">Col 2</span></div>
+            <div class="cell red"><span class="sl">200px</span><span class="nl">Col 3</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 02 — fr ══ -->
+  <div class="panel">
+    <div class="panel-title"><span class="num">02</span><h2>Fractional Units — fr</h2></div>
+    <div class="panel-body">
+      <div class="code-side">
+        <div class="side-label">CSS</div>
+        <div class="code-wrap"><span class="s">.container</span> {
+  <span class="p">display</span>: <span class="v">grid</span>;
+  <span class="p">grid-template-columns</span>: <span class="v">1fr 2fr 1fr</span>;
+  <span class="p">gap</span>: <span class="v">12px</span>;
+}
+<span class="cm">/* total = 4fr
+   col1 = 1/4 = 25%
+   col2 = 2/4 = 50%
+   col3 = 1/4 = 25% */</span></div>
+        <div class="note"><strong>fr</strong> = fraction of free space. Always responsive.</div>
+      </div>
+      <div class="preview-side">
+        <div class="side-label">HTML → Result</div>
+        <div class="code-wrap sm">&lt;div class="container"&gt;
+  &lt;div&gt;Col 1&lt;/div&gt;
+  &lt;div&gt;Col 2&lt;/div&gt;
+  &lt;div&gt;Col 3&lt;/div&gt;
+&lt;/div&gt;</div>
+        <div class="demo">
+          <div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;">
+            <div class="cell red"><span class="sl">1fr (25%)</span><span class="nl">Col 1</span></div>
+            <div class="cell dark"><span class="sl">2fr (50%)</span><span class="nl">Col 2</span></div>
+            <div class="cell red"><span class="sl">1fr (25%)</span><span class="nl">Col 3</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 03 — mixed ══ -->
+  <div class="panel">
+    <div class="panel-title"><span class="num">03</span><h2>Mixed — px + fr</h2></div>
+    <div class="panel-body">
+      <div class="code-side">
+        <div class="side-label">CSS</div>
+        <div class="code-wrap"><span class="s">.container</span> {
+  <span class="p">display</span>: <span class="v">grid</span>;
+  <span class="p">grid-template-columns</span>: <span class="v">200px 1fr 1fr</span>;
+  <span class="p">gap</span>: <span class="v">12px</span>;
+}
+<span class="cm">/* col1 fixed, col2 &amp; col3
+   share remaining space equally */</span></div>
+        <div class="note">Fixed sidebar + flexible content. Common in dashboards.</div>
+      </div>
+      <div class="preview-side">
+        <div class="side-label">HTML → Result</div>
+        <div class="code-wrap sm">&lt;div class="container"&gt;
+  &lt;div&gt;Sidebar&lt;/div&gt;
+  &lt;div&gt;Content A&lt;/div&gt;
+  &lt;div&gt;Content B&lt;/div&gt;
+&lt;/div&gt;</div>
+        <div class="demo">
+          <div style="display:grid;grid-template-columns:200px 1fr 1fr;gap:10px;">
+            <div class="cell red"><span class="sl">200px</span><span class="nl">Sidebar</span></div>
+            <div class="cell"><span class="sl">1fr</span><span class="nl">Content A</span></div>
+            <div class="cell"><span class="sl">1fr</span><span class="nl">Content B</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 04 — repeat() ══ -->
+  <div class="panel">
+    <div class="panel-title"><span class="num">04</span><h2>repeat()</h2></div>
+    <div class="panel-body">
+      <div class="code-side">
+        <div class="side-label">CSS</div>
+        <div class="code-wrap"><span class="s">.container</span> {
+  <span class="p">display</span>: <span class="v">grid</span>;
+  <span class="p">grid-template-columns</span>: <span class="v">repeat(4, 1fr)</span>;
+  <span class="p">gap</span>: <span class="v">12px</span>;
+}
+<span class="cm">/* same as: 1fr 1fr 1fr 1fr */</span></div>
+        <div class="note"><strong>repeat(n, size)</strong> — shorthand. Saves typing.</div>
+      </div>
+      <div class="preview-side">
+        <div class="side-label">HTML → Result</div>
+        <div class="code-wrap sm">&lt;div class="container"&gt;
+  &lt;div&gt;1&lt;/div&gt; &lt;div&gt;2&lt;/div&gt;
+  &lt;div&gt;3&lt;/div&gt; &lt;div&gt;4&lt;/div&gt;
+&lt;/div&gt;</div>
+        <div class="demo">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+            <div class="cell red"><span class="sl">1fr</span><span class="nl">1</span></div>
+            <div class="cell red"><span class="sl">1fr</span><span class="nl">2</span></div>
+            <div class="cell red"><span class="sl">1fr</span><span class="nl">3</span></div>
+            <div class="cell red"><span class="sl">1fr</span><span class="nl">4</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 05 — minmax() ══ -->
+  <div class="panel">
+    <div class="panel-title"><span class="num">05</span><h2>minmax()</h2></div>
+    <div class="panel-body">
+      <div class="code-side">
+        <div class="side-label">CSS</div>
+        <div class="code-wrap"><span class="s">.container</span> {
+  <span class="p">display</span>: <span class="v">grid</span>;
+  <span class="p">grid-template-columns</span>:
+    <span class="v">minmax(120px, 1fr)</span>
+    <span class="v">minmax(250px, 2fr)</span>
+    <span class="v">minmax(120px, 1fr)</span>;
+  <span class="p">gap</span>: <span class="v">12px</span>;
+}
+<span class="cm">/* min → never smaller than this
+   max → can grow up to this     */</span></div>
+        <div class="note"><strong>minmax(min, max)</strong> — sets a floor and ceiling for the column size.</div>
+      </div>
+      <div class="preview-side">
+        <div class="side-label">HTML → Result</div>
+        <div class="code-wrap sm">&lt;div class="container"&gt;
+  &lt;div&gt;Col 1&lt;/div&gt;
+  &lt;div&gt;Col 2&lt;/div&gt;
+  &lt;div&gt;Col 3&lt;/div&gt;
+&lt;/div&gt;</div>
+        <div class="demo">
+          <div style="display:grid;grid-template-columns:minmax(120px,1fr) minmax(250px,2fr) minmax(120px,1fr);gap:10px;">
+            <div class="cell dark"><span class="sl">min 120px</span><span class="nl">Col 1</span></div>
+            <div class="cell red"><span class="sl">min 250px</span><span class="nl">Col 2</span></div>
+            <div class="cell dark"><span class="sl">min 120px</span><span class="nl">Col 3</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 06 — auto-fill ══ -->
+  <div class="panel">
+    <div class="panel-title"><span class="num">06</span><h2>auto-fill — Responsive</h2></div>
+    <div class="panel-body">
+      <div class="code-side">
+        <div class="side-label">CSS</div>
+        <div class="code-wrap"><span class="s">.container</span> {
+  <span class="p">display</span>: <span class="v">grid</span>;
+  <span class="p">grid-template-columns</span>:
+    <span class="v">repeat(auto-fill, minmax(150px, 1fr))</span>;
+  <span class="p">gap</span>: <span class="v">12px</span>;
+}
+<span class="cm">/* browser fits as many columns as possible
+   items wrap when screen is narrow         */</span></div>
+        <div class="note"><strong>auto-fill</strong> — no need to set column count. Resize the window!</div>
+      </div>
+      <div class="preview-side">
+        <div class="side-label">HTML → Result</div>
+        <div class="code-wrap sm">&lt;div class="container"&gt;
+  &lt;div&gt;1&lt;/div&gt; &lt;div&gt;2&lt;/div&gt; &lt;div&gt;3&lt;/div&gt;
+  &lt;div&gt;4&lt;/div&gt; &lt;div&gt;5&lt;/div&gt;
+&lt;/div&gt;</div>
+        <div class="demo">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;">
+            <div class="cell red"><span class="sl">item 1</span></div>
+            <div class="cell red"><span class="sl">item 2</span></div>
+            <div class="cell red"><span class="sl">item 3</span></div>
+            <div class="cell red"><span class="sl">item 4</span></div>
+            <div class="cell red"><span class="sl">item 5</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 07 — auto-fit vs auto-fill ══ -->
+  <div class="panel">
+    <div class="panel-title"><span class="num">07</span><h2>auto-fit vs auto-fill</h2></div>
+    <div class="panel-body">
+      <div class="code-side">
+        <div class="side-label">CSS</div>
+        <div class="code-wrap"><span class="cm">/* auto-fill: empty columns stay */</span>
+<span class="p">grid-template-columns</span>:
+  <span class="v">repeat(auto-fill, minmax(150px, 1fr))</span>;
+
+<span class="cm">/* auto-fit: empty columns collapse
+   fewer items stretch to fill row  */</span>
+<span class="p">grid-template-columns</span>:
+  <span class="v">repeat(auto-fit, minmax(150px, 1fr))</span>;</div>
+        <div class="note">Use <strong>auto-fit</strong> to stretch. Use <strong>auto-fill</strong> to keep consistent item sizes.</div>
+      </div>
+      <div class="preview-side">
+        <div class="side-label">auto-fit → 3 items stretch to fill</div>
+        <div class="demo" style="margin-bottom:1rem;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;">
+            <div class="cell red"><span class="sl">auto-fit</span><span class="nl">1</span></div>
+            <div class="cell red"><span class="sl">auto-fit</span><span class="nl">2</span></div>
+            <div class="cell red"><span class="sl">auto-fit</span><span class="nl">3</span></div>
+          </div>
+        </div>
+        <div class="side-label">auto-fill → 3 items, space reserved at end</div>
+        <div class="demo">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;">
+            <div class="cell dark"><span class="sl">auto-fill</span><span class="nl">1</span></div>
+            <div class="cell dark"><span class="sl">auto-fill</span><span class="nl">2</span></div>
+            <div class="cell dark"><span class="sl">auto-fill</span><span class="nl">3</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 08 — rows ══ -->
+  <div class="panel">
+    <div class="panel-title"><span class="num">08</span><h2>Row Sizing — grid-template-rows</h2></div>
+    <div class="panel-body">
+      <div class="code-side">
+        <div class="side-label">CSS</div>
+        <div class="code-wrap"><span class="s">.container</span> {
+  <span class="p">display</span>: <span class="v">grid</span>;
+  <span class="p">grid-template-columns</span>: <span class="v">repeat(3, 1fr)</span>;
+  <span class="p">grid-template-rows</span>:    <span class="v">80px 160px 80px</span>;
+  <span class="p">gap</span>: <span class="v">12px</span>;
+}
+<span class="cm">/* same units work: px, fr, auto, minmax */</span></div>
+        <div class="note">By default rows are <strong>auto</strong> (content height). You control them exactly like columns.</div>
+      </div>
+      <div class="preview-side">
+        <div class="side-label">HTML → Result</div>
+        <div class="code-wrap sm">&lt;div class="container"&gt;
+  &lt;!-- 9 child divs --&gt;
+&lt;/div&gt;</div>
+        <div class="demo">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:80px 160px 80px;gap:10px;">
+            <div class="cell"><span class="sl">80px</span></div>
+            <div class="cell"><span class="sl">80px</span></div>
+            <div class="cell"><span class="sl">80px</span></div>
+            <div class="cell red"><span class="sl">160px</span></div>
+            <div class="cell red"><span class="sl">160px</span></div>
+            <div class="cell red"><span class="sl">160px</span></div>
+            <div class="cell"><span class="sl">80px</span></div>
+            <div class="cell"><span class="sl">80px</span></div>
+            <div class="cell"><span class="sl">80px</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 09 — span ══ -->
+  <div class="panel">
+    <div class="panel-title"><span class="num">09</span><h2>Column Span — grid-column: span N</h2></div>
+    <div class="panel-body">
+      <div class="code-side">
+        <div class="side-label">CSS</div>
+        <div class="code-wrap"><span class="s">.container</span> {
+  <span class="p">display</span>: <span class="v">grid</span>;
+  <span class="p">grid-template-columns</span>: <span class="v">repeat(4, 1fr)</span>;
+  <span class="p">gap</span>: <span class="v">12px</span>;
+}
+
+<span class="cm">/* on child elements: */</span>
+<span class="s">.wide</span>   { <span class="p">grid-column</span>: <span class="v">span 2</span>; }
+<span class="s">.banner</span> { <span class="p">grid-column</span>: <span class="v">span 4</span>; }</div>
+        <div class="note"><strong>span N</strong> = item takes N columns. Great for featured cards and banners.</div>
+      </div>
+      <div class="preview-side">
+        <div class="side-label">HTML → Result</div>
+        <div class="code-wrap sm">&lt;div class="container"&gt;
+  &lt;div&gt;A&lt;/div&gt;
+  &lt;div class="wide"&gt;B&lt;/div&gt;
+  &lt;div&gt;C&lt;/div&gt;
+  &lt;div class="banner"&gt;D&lt;/div&gt;
+&lt;/div&gt;</div>
+        <div class="demo">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+            <div class="cell"><span class="sl">1fr</span><span class="nl">A</span></div>
+            <div class="cell red span2"><span class="sl">span 2</span><span class="nl">B — wide</span></div>
+            <div class="cell"><span class="sl">1fr</span><span class="nl">C</span></div>
+            <div class="cell dark span4"><span class="sl">span 4 — full width</span><span class="nl">D — banner</span></div>
+            <div class="cell"><span class="sl">1fr</span></div>
+            <div class="cell"><span class="sl">1fr</span></div>
+            <div class="cell"><span class="sl">1fr</span></div>
+            <div class="cell"><span class="sl">1fr</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 10 — named areas ══ -->
+  <div class="panel">
+    <div class="panel-title"><span class="num">10</span><h2>Named Areas — grid-template-areas</h2></div>
+    <div class="panel-body">
+      <div class="code-side">
+        <div class="side-label">CSS</div>
+        <div class="code-wrap"><span class="s">.container</span> {
+  <span class="p">display</span>: <span class="v">grid</span>;
+  <span class="p">grid-template-columns</span>: <span class="v">180px 1fr</span>;
+  <span class="p">grid-template-rows</span>:    <span class="v">60px 1fr 50px</span>;
+  <span class="p">grid-template-areas</span>:
+    <span class="v">"header  header"</span>
+    <span class="v">"sidebar main"</span>
+    <span class="v">"footer  footer"</span>;
+}
+
+<span class="s">.header</span>  { <span class="p">grid-area</span>: <span class="v">header</span>;  }
+<span class="s">.sidebar</span> { <span class="p">grid-area</span>: <span class="v">sidebar</span>; }
+<span class="s">.main</span>    { <span class="p">grid-area</span>: <span class="v">main</span>;    }
+<span class="s">.footer</span>  { <span class="p">grid-area</span>: <span class="v">footer</span>;  }</div>
+        <div class="note">Draw your layout as a visual map using names. Most readable way to build page layouts.</div>
+      </div>
+      <div class="preview-side">
+        <div class="side-label">HTML → Result</div>
+        <div class="code-wrap sm">&lt;div class="container"&gt;
+  &lt;div class="header"&gt;Header&lt;/div&gt;
+  &lt;div class="sidebar"&gt;Sidebar&lt;/div&gt;
+  &lt;div class="main"&gt;Main&lt;/div&gt;
+  &lt;div class="footer"&gt;Footer&lt;/div&gt;
+&lt;/div&gt;</div>
+        <div class="demo">
+          <div style="display:grid;grid-template-columns:180px 1fr;grid-template-rows:70px 140px 60px;grid-template-areas:'header header' 'sidebar main' 'footer footer';gap:10px;">
+            <div class="cell a-header"><span class="sl">header</span></div>
+            <div class="cell a-sidebar"><span class="sl">sidebar</span><span class="nl">180px</span></div>
+            <div class="cell a-main"><span class="sl">main</span><span class="nl">1fr</span></div>
+            <div class="cell a-footer"><span class="sl">footer</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .wrap -->
+</body>
+</html>
